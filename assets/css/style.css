@@ -603,11 +603,12 @@ footer.site-footer p {
   display: block;
 }
 
-.note-bubble p {
+.note-bubble-text {
+  display: block;
   margin: 0 0 0.5rem;
 }
 
-.note-bubble p:last-child {
+.note-bubble-text:last-child {
   margin-bottom: 0;
 }
 
