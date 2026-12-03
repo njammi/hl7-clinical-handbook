@@ -62,13 +62,15 @@ These three are real, specific, low-risk-to-fix errors on a live public page. Th
 
 ## Release 2 — Foundational depth (new content, scoped tightly, same first-principles depth as Modules 5/7/8)
 
+**Status: done, all five items shipped (commits `e4f2017`, `0959094`, `21ef840`, `5ffb189`, `1490c13`).**
+
 Only the audit's additions I think genuinely close a real gap for this handbook's stated audience, each sized as a contained module/page rather than an open-ended expansion:
 
 - [x] **Expand Module 1** into real health-plan-operations content. Done — split into Module 1a (original content, unchanged) and new `part1/module-1b-health-plan-operations.html`: Medicare Parts A–D, Medicare Advantage vs. Medicaid managed care vs. commercial, member-month/continuous-enrollment concept, PCP attribution (cross-linked to Module 9), capitation vs. fee-for-service, and the UM/CM/QI health-plan departments (cross-linked to Modules 2, 7, 8). Commit `0959094`.
 - [x] **New standalone module: Patient & Provider Identity.** Done — live as Module 9 (Part VII): `part7/module-9-concepts.html` (9.1–9.7) and `part7/module-9-applied.html` (9.8–9.14). Covers MRN/MPI/EMPI/Member ID/Subscriber ID/NPI/TIN, deterministic vs. probabilistic matching, false-positive vs. false-negative, newborn/twins/name-change case studies, and provider attribution (cross-linked to Module 7's 7.6 table). Placed as a trailing Part to avoid renumbering Modules 5–8, with cross-reference pointers added from Module 4 and Field Guide: Foundations directing readers to it earlier. Commit `e4f2017`.
 - [x] **HEDIS measure deep-dive in Module 2**. Done — split into Module 2a (original content, unchanged) and new `part1/module-2b-hedis-measurement-deep-dive.html`: the full population-funnel worked example (with identity/duplicate/date defects cross-linked to Module 9), intake period / lookback period / anchor date, administrative vs. hybrid vs. ECDS comparison, HEDIS vs. CMS Star Ratings, and the care-gap creation/closure/reopening lifecycle (cross-linked to Module 8's 8.10). Commit `21ef840`.
 - [x] **Complete CCD anatomy + CDA datatype reference**. Done — new `part1/module-3d-ccd-anatomy-datatypes.html`: ClinicalDocument header roles, id/setId/versionNumber and replacement/addendum, classCode/moodCode/typeCode, entryRelationship/inversionInd, the CD/CE/PQ/TS/IVL_TS/IVL_PQ/ST/BL datatype table, nullFlavor, negationInd (cross-linked to Module 6's vaccine-refusal case study), and the `statusCode="completed"` ambiguity worked through directly. Commit `5ffb189`.
-- **FHIR practical additions to Module 3c**: Bundle types (document/collection/transaction/batch/searchset), `Coding` vs. `CodeableConcept`, choice elements (`value[x]`), `dataAbsentReason`, and a short `$validate`/`OperationOutcome` walkthrough.
+- [x] **FHIR practical additions to Module 3c**. Done — added in place: Bundle types (document/collection/transaction/batch/searchset), `Coding` vs. `CodeableConcept`, choice elements (`value[x]`), `dataAbsentReason` (cross-linked to Module 3d's `nullFlavor`), and a `$validate`/`OperationOutcome` walkthrough. Commit `1490c13`.
 
 ## Suggested sequencing
 
