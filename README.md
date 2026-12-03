@@ -6,7 +6,7 @@ C-CDA-to-FHIR conversion, HEDIS/ECDS evidence, and CMS-HCC/HHS-HCC risk adjustme
 principles. It is generated from the original PDF handbook plus a newly written Risk Adjustment
 part, and is published as plain HTML/CSS (no build step) for GitHub Pages.
 
-Live site: (added after first deploy)
+Live site: https://njammi.github.io/hl7-clinical-handbook/
 
 All patient data and examples throughout this handbook are entirely synthetic and for
 educational use only. This is not a substitute for licensed NCQA HEDIS specifications,
