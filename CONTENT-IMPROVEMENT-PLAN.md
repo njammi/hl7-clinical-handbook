@@ -45,18 +45,20 @@ These three are real, specific, low-risk-to-fix errors on a live public page. Th
 
 ## Release 1 — Accuracy corrections (small, contained edits to already-live content)
 
-- [ ] Fix Condition category system URI in Module 7 Applied (RA-04, verified bug)
-- [ ] Soften "CMS-0057-F requires CRD/DTR/PAS" language in Module 8 to "recommends" + add the verified 2026/2027 date split as a table (INT-01, INT-06)
-- [ ] Label the RAF formula explicitly as a conceptual teaching illustration, not the operational CMS payment calculation (RA-01)
-- [ ] Reframe MEAT as "a commonly used documentation-review framework," not a mandated universal four-part test (RA-02)
-- [ ] Add a short CMS-HCC vs. HHS-HCC comparison table; note Medicaid risk adjustment uses separate state-specific models (RA-03)
-- [ ] Distinguish FHIR Condition / Provenance / source CCD / original clinical documentation / audit-acceptable evidence as related-but-not-interchangeable (RA-05) — currently the RADV section could read as "keeping the CCD is sufficient," which it isn't
-- [ ] Add the provider-role distinction table (author / custodian / asserter / encounter participant / rendering / billing / assigned PCP) (RA-06)
-- [ ] Expand the Bulk FHIR manifest example with `requiresAccessToken` and `error`, and note that required/optional manifest fields are version-specific (INT-04)
-- [ ] Clarify that `_since` incremental exports don't universally guarantee deletion/correction reporting — depends on server capability and IG version (INT-05)
-- [ ] Clarify the payer-to-payer case study: receiving and validating a result is not the same as the care gap being closed — downstream measure-eligibility checks are still a separate step (INT-07)
-- [ ] Split Appendix A's RAPS/EDPS/HHS-EDGE discussion so Medicare Advantage and HHS marketplace submission mechanisms aren't blended together (CLM-01)
-- [ ] Reframe ECDS in Appendix A as "an electronic reporting method using eligible electronic data sources, which can include administrative data" rather than implying it's inherently clinical-data-first and claims-subordinate (CLM-02)
+**Status: done, pushed to main (commit `9169d61`).**
+
+- [x] Fix Condition category system URI in Module 7 Applied (RA-04, verified bug)
+- [x] Soften "CMS-0057-F requires CRD/DTR/PAS" language in Module 8 to "recommends" + add the verified 2026/2027 date split as a table (INT-01, INT-06)
+- [x] Label the RAF formula explicitly as a conceptual teaching illustration, not the operational CMS payment calculation (RA-01)
+- [x] Reframe MEAT as "a commonly used documentation-review framework," not a mandated universal four-part test (RA-02)
+- [x] Add a short CMS-HCC vs. HHS-HCC comparison table; note Medicaid risk adjustment uses separate state-specific models (RA-03)
+- [x] Distinguish FHIR Condition / Provenance / source CCD / original clinical documentation / audit-acceptable evidence as related-but-not-interchangeable (RA-05) — currently the RADV section could read as "keeping the CCD is sufficient," which it isn't
+- [x] Add the provider-role distinction table (author / custodian / asserter / encounter participant / rendering / billing / assigned PCP) (RA-06)
+- [x] Expand the Bulk FHIR manifest example with `requiresAccessToken` and `error`, and note that required/optional manifest fields are version-specific (INT-04)
+- [x] Clarify that `_since` incremental exports don't universally guarantee deletion/correction reporting — depends on server capability and IG version (INT-05)
+- [x] Clarify the payer-to-payer case study: receiving and validating a result is not the same as the care gap being closed — downstream measure-eligibility checks are still a separate step (INT-07)
+- [x] Split Appendix A's RAPS/EDPS/HHS-EDGE discussion so Medicare Advantage and HHS marketplace submission mechanisms aren't blended together (CLM-01)
+- [x] Reframe ECDS in Appendix A as "an electronic reporting method using eligible electronic data sources, which can include administrative data" rather than implying it's inherently clinical-data-first and claims-subordinate (CLM-02)
 
 ## Release 2 — Foundational depth (new content, scoped tightly, same first-principles depth as Modules 5/7/8)
 
