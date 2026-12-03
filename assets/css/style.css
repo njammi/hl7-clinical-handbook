@@ -532,6 +532,95 @@ footer.site-footer p {
   text-align: right;
 }
 
+/* ---------- Inline reader notes (click-to-open "cloud" bubbles) ---------- */
+
+.note {
+  position: relative;
+  display: inline-block;
+}
+
+.note-term {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: help;
+  border-bottom: 1px dotted var(--accent);
+}
+
+.note-term:hover,
+.note-term:focus-visible {
+  border-bottom-style: solid;
+}
+
+.note-term::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.05em 0.1em 0.2em;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  vertical-align: middle;
+}
+
+.note-bubble {
+  display: none;
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  top: calc(100% + 10px);
+  width: max-content;
+  max-width: min(320px, 85vw);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+
+.note-bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-alt);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+.note.is-open .note-bubble {
+  display: block;
+}
+
+.note-bubble p {
+  margin: 0 0 0.5rem;
+}
+
+.note-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.note-bubble-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
 /* ---------- Responsive: collapse sidebar ---------- */
 
 @media (max-width: 880px) {
