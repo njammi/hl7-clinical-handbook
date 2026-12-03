@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Guide: Clinical evidence — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Patient, Encounter, Condition, labs, vitals, screenings, immunizations, medications, social history, and provenance — source CCD to target FHIR.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html" aria-current="page">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Field Guide / Clinical Reference</span><h1>Field Guide: clinical evidence, section by section</h1><p>Sections 03–11 of the Field Guide: a dense source-to-target reference you'll come back to repeatedly. Use the jump links below to find a specific clinical domain.</p>
+      </header>
+      <nav class="mini-toc" aria-label="Section jump links"><p class="mini-toc-label">Jump to a section</p><ol><li><a href="#s03">03 — Patient, Encounter, and Condition</a></li><li><a href="#s04">04 — HbA1c and glycemic status</a></li><li><a href="#s05">05 — Blood pressure</a></li><li><a href="#s06">06 — Kidney health and diagnostic reports</a></li><li><a href="#s07">07 — Procedure and screening results</a></li><li><a href="#s08">08 — Immunization</a></li><li><a href="#s09">09 — Medication evidence</a></li><li><a href="#s10">10 — Smoking status and survey categories</a></li><li><a href="#s11">11 — Assessments, provenance, and lineage</a></li></ol></nav><h2 id="s03">03 / Identity and eligibility — Patient, Encounter, and Condition</h2><p class="code-caption">Source CCD | XML excerpt</p><pre><code>&lt;patientRole&gt;
+  &lt;id root="1.2.3.4" extension="P100"/&gt;
+  &lt;patient&gt;&lt;birthTime value="19750412"/&gt;&lt;/patient&gt;
+&lt;/patientRole&gt;
+&lt;!-- Encounter activity excerpt --&gt;
+&lt;encounter classCode="ENC" moodCode="EVN"&gt;
+  &lt;code code="AMB" codeSystem="2.16.840.1.113883.5.4"/&gt;
+  &lt;effectiveTime&gt;&lt;low value="20261015"/&gt;&lt;/effectiveTime&gt;
+&lt;/encounter&gt;</code></pre><p class="code-caption">Target FHIR | JSON excerpt</p><pre><code>{"resourceType":"Patient", "id":"p100",
+ "identifier":[{"system":"urn:oid:1.2.3.4","value":"P100"}],
+ "birthDate":"1975-04-12"}
+
+{"resourceType":"Encounter", "status":"finished",
+ "class":{"system":"http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code":"AMB"}, "subject":{"reference":"Patient/p100"},
+ "period":{"start":"2026-10-15"}}</code></pre><h3>Condition: diabetes diagnosis</h3><p class="code-caption">Source CCD</p><pre><code>&lt;observation classCode="OBS" moodCode="EVN"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.4"/&gt;
+ &lt;value xsi:type="CD" code="44054006"
+        codeSystem="2.16.840.1.113883.6.96"/&gt;
+&lt;/observation&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Condition", "subject":{"reference":"Patient/p100"},
+ "code":{"coding":[{"system":"http://snomed.info/sct",
+                    "code":"44054006"}]}}</code></pre><p>Map clinical and verification status from the full problem context; do not infer active disease from the observation status alone. Encounter status above assumes a completed visit. HEDIS eligibility also needs enrollment and other data beyond a CCD.</p><h2 id="s04">04 / Laboratory evidence — HbA1c and glycemic status</h2><p>Glycemic Status Assessment for Patients With Diabetes (GSD) illustrates why result code, value, unit, and clinically relevant date must survive conversion. [2]</p><p class="code-caption">Source CCD</p><pre><code>&lt;observation classCode="OBS" moodCode="EVN"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.2"/&gt;
+ &lt;code code="4548-4" codeSystem="2.16.840.1.113883.6.1"/&gt;
+ &lt;statusCode code="completed"/&gt;
+ &lt;effectiveTime value="20261015"/&gt;
+ &lt;value xsi:type="PQ" value="8.2" unit="%"/&gt;
+&lt;/observation&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Observation", "status":"final",
+ "category":[{"coding":[{"system":
+  "http://terminology.hl7.org/CodeSystem/observation-category",
+  "code":"laboratory"}]}],
+ "code":{"coding":[{"system":"http://loinc.org","code":"4548-4"}]},
+ "subject":{"reference":"Patient/p100"},
+ "effectiveDateTime":"2026-10-15",
+ "valueQuantity":{"value":8.2,"unit":"%",
+  "system":"http://unitsofmeasure.org","code":"%"}}</code></pre><div class="callout"><span class="callout-label">Edge cases</span><p>A source result of &gt;14% can be represented as a Quantity with value 14 and comparator &gt; when the source meaning is unambiguous. Do not convert it into exactly 14%. A text result such as &lt;9% requires a governed parser; preserve the original representation. A missing value must not become zero.</p></div><p><strong>QA:</strong> verify result status, LOINC, comparator, UCUM unit, date, and patient link. A valid HbA1c result alone does not establish GSD compliance; use the applicable measure-year rules.</p><h2 id="s05">05 / Vital signs — Blood pressure: preserve the pair</h2><p>Blood pressure control measures (CBP or BPC-E, as applicable) depend on systolic and diastolic evidence and clinical context. A single FHIR BP panel can carry both components. [2]</p><p class="code-caption">Source CCD — inside a vital signs organizer; two observations</p><pre><code>&lt;observation&gt;&lt;code code="8480-6"/&gt;
+ &lt;effectiveTime value="20261015"/&gt;
+ &lt;value xsi:type="PQ" value="128" unit="mm[Hg]"/&gt;
+&lt;/observation&gt;
+&lt;observation&gt;&lt;code code="8462-4"/&gt;
+ &lt;effectiveTime value="20261015"/&gt;
+ &lt;value xsi:type="PQ" value="78" unit="mm[Hg]"/&gt;
+&lt;/observation&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Observation", "status":"final",
+ "category":[{"coding":[{"system":
+  "http://terminology.hl7.org/CodeSystem/observation-category",
+  "code":"vital-signs"}]}],
+ "code":{"coding":[{"system":"http://loinc.org","code":"85354-9"}]},
+ "subject":{"reference":"Patient/p100"},
+ "effectiveDateTime":"2026-10-15",
+ "component":[
+  {"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]},
+   "valueQuantity":{"value":128,"system":"http://unitsofmeasure.org",
+                    "code":"mm[Hg]"}},
+  {"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]},
+   "valueQuantity":{"value":78,"system":"http://unitsofmeasure.org",
+                    "code":"mm[Hg]"}}]}</code></pre><p>Pair readings only when source relationships or reliable measurement context establish they belong together. Do not combine unrelated readings merely because they share a date. The measure engine may apply its own selection rules independently.</p><h2 id="s06">06 / Laboratory evidence — Kidney health and diagnostic reports</h2><p>KED illustrates the importance of distinct kidney tests: eGFR and urine albumin-creatinine ratio (uACR), or qualifying constituent tests under the applicable specification. A result organizer may map to DiagnosticReport plus individual Observations.</p><p class="code-caption">Source CCD</p><pre><code>&lt;organizer classCode="BATTERY" moodCode="EVN"&gt;
+ &lt;component&gt;&lt;observation&gt;
+  &lt;code code="98979-8" codeSystem="2.16.840.1.113883.6.1"/&gt;
+  &lt;value xsi:type="PQ" value="82" unit="mL/min/{1.73_m2}"/&gt;
+ &lt;/observation&gt;&lt;/component&gt;
+ &lt;component&gt;&lt;observation&gt;
+  &lt;code code="9318-7" codeSystem="2.16.840.1.113883.6.1"/&gt;
+  &lt;value xsi:type="PQ" value="24" unit="mg/g"/&gt;
+ &lt;/observation&gt;&lt;/component&gt;
+&lt;/organizer&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Observation", "id":"egfr", "status":"final",
+ "code":{"coding":[{"system":"http://loinc.org","code":"98979-8"}]},
+ "valueQuantity":{"value":82,"system":"http://unitsofmeasure.org",
+                  "code":"mL/min/{1.73_m2}"}}
+
+{"resourceType":"Observation", "id":"uacr", "status":"final",
+ "code":{"coding":[{"system":"http://loinc.org","code":"9318-7"}]},
+ "valueQuantity":{"value":24,"system":"http://unitsofmeasure.org",
+                  "code":"mg/g"}}
+
+{"resourceType":"DiagnosticReport", "status":"final",
+ "result":[{"reference":"Observation/egfr"},
+           {"reference":"Observation/uacr"}]}</code></pre><p>Report code, patient, dates, and categories are omitted for brevity. Do not assume every organizer is a DiagnosticReport: inspect its template and clinical role. Do not compute a ratio from unmatched specimens or incompatible units. Confirm the LOINC method and measurement-year value sets.</p><h2 id="s07">07 / Screening evidence — Procedure and screening results</h2><p>Breast, cervical, and colorectal cancer screening and diabetic eye exams can rely on procedures, results, or other permitted evidence. The resource type depends on what the source actually asserts.</p><p class="code-caption">Source CCD</p><pre><code>&lt;procedure classCode="PROC" moodCode="EVN"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.14"/&gt;
+ &lt;code code="45378" codeSystem="2.16.840.1.113883.6.12"/&gt;
+ &lt;statusCode code="completed"/&gt;
+ &lt;effectiveTime value="20260910"/&gt;
+&lt;/procedure&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Procedure", "status":"completed",
+ "code":{"coding":[{"system":"http://www.ama-assn.org/go/cpt",
+                    "code":"45378"}]},
+ "subject":{"reference":"Patient/p100"},
+ "performedDateTime":"2026-09-10"}</code></pre><div class="callout callout-boundary"><span class="callout-label">Boundary: do not confuse an order with a performed service</span><p>A planned procedure or referral may belong in ServiceRequest, not a completed Procedure. A negated event must not be counted as performed. Preserve reason, intent, and status according to the source and target profiles.</p></div><h3>Other evidence patterns</h3><div class="table-scroll"><table><thead><tr><th>Clinical fact</th><th>Possible FHIR representation</th></tr></thead><tbody><tr><td>Mammogram performed</td><td>Procedure; report if present</td></tr><tr><td>FIT stool test result</td><td>Laboratory Observation; DiagnosticReport if appropriate</td></tr><tr><td>Cervical cytology or HPV result</td><td>Observation / DiagnosticReport</td></tr><tr><td>Retinal exam and findings</td><td>Procedure plus Observation or report</td></tr><tr><td>Screening referral only</td><td>ServiceRequest; not proof of completion</td></tr></tbody></table></div><p>These are resource examples, not lists of qualifying HEDIS codes. Validate dates, codes, and evidence type against licensed specifications.</p><h2 id="s08">08 / Preventive care — Immunization: administered vs. planned</h2><p class="code-caption">Source CCD</p><pre><code>&lt;substanceAdministration classCode="SBADM" moodCode="EVN"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.52"/&gt;
+ &lt;statusCode code="completed"/&gt;
+ &lt;effectiveTime value="20261001"/&gt;
+ &lt;consumable&gt;&lt;manufacturedProduct&gt;&lt;manufacturedMaterial&gt;
+  &lt;code code="140" codeSystem="2.16.840.1.113883.12.292"/&gt;
+ &lt;/manufacturedMaterial&gt;&lt;/manufacturedProduct&gt;&lt;/consumable&gt;
+&lt;/substanceAdministration&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Immunization", "status":"completed",
+ "vaccineCode":{"coding":[{
+   "system":"http://hl7.org/fhir/sid/cvx","code":"140"}]},
+ "patient":{"reference":"Patient/p100"},
+ "occurrenceDateTime":"2026-10-01"}</code></pre><p>CVX 140 is an influenza vaccine code. Preserve administration date, vaccine identity, and source information. A historical vaccination can be a completed event even when reported by another provider; retain provenance and primary-source information when known.</p><p><strong>HEDIS relevance:</strong> Childhood Immunization Status (CIS-E), Immunizations for Adolescents (IMA-E), and Adult Immunization Status (AIS-E) illustrate vaccine-specific timing, age, and dose requirements. [2]</p><div class="callout"><span class="callout-label">QA checks</span><p>Check CVX versus CPT coding systems; preserve both when they are valid representations of the same event. Distinguish refusal, contraindication, and planned doses from administration. Do not infer a dose number, manufacturer, or lot number from a vaccine code. Repeated CCDs may report the same administration: deduplicate without erasing legitimate repeat doses.</p></div><h2 id="s09">09 / Medication evidence — Intent, status, and instructions</h2><p class="code-caption">Source CCD</p><pre><code>&lt;substanceAdministration classCode="SBADM" moodCode="INT"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.16"/&gt;
+ &lt;statusCode code="active"/&gt;
+ &lt;consumable&gt;&lt;manufacturedProduct&gt;&lt;manufacturedMaterial&gt;
+  &lt;code code="860975" codeSystem="2.16.840.1.113883.6.88"/&gt;
+ &lt;/manufacturedMaterial&gt;&lt;/manufacturedProduct&gt;&lt;/consumable&gt;
+ &lt;text&gt;Take one tablet twice daily.&lt;/text&gt;
+&lt;/substanceAdministration&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"MedicationRequest", "status":"active",
+ "intent":"order", "subject":{"reference":"Patient/p100"},
+ "medicationCodeableConcept":{"coding":[{
+  "system":"http://www.nlm.nih.gov/research/umls/rxnorm",
+  "code":"860975"}]},
+ "dosageInstruction":[{"text":"Take one tablet twice daily."}]}</code></pre><p>This target assumes the complete source establishes a prescription order; INT alone does not prove an order. MedicationStatement represents reported use; MedicationAdministration represents an actual administration; MedicationDispense represents dispensing. Do not infer a fill or adherence from a prescription.</p><h3>Investigating missing codes from vendor QA</h3><div class="table-scroll"><table><thead><tr><th>Source code</th><th>Potential disposition (verify actual XML)</th></tr></thead><tbody><tr><td>33999-4 + 55561003</td><td>Legacy status observation and Active value; may map to native status.</td></tr><tr><td>311401005</td><td>Patient education / instructions; preserve text and distinct activity if applicable.</td></tr><tr><td>76662-6</td><td>Medication narrative directions; resolve text reference into dosage text.</td></tr></tbody></table></div><p>Exact code replication is not always necessary. If status or directions disappear, that is potential data loss. Ask for source XPath, target path, and mapping justification. Medication-related HEDIS evidence may require pharmacy claims or dispense data.</p><h2 id="s10">10 / Social and behavioral evidence — Smoking status and survey categories</h2><p class="repeat-note">You've seen the smoking-status template/code conflict once before, in Module 3b (section 10). Here it is again from the Field Guide's source-to-target angle — that repetition is intentional.</p><p class="code-caption">Source CCD</p><pre><code>&lt;observation classCode="OBS" moodCode="EVN"&gt;
+ &lt;templateId root="2.16.840.1.113883.10.20.22.4.78"/&gt;
+ &lt;code code="72166-2" codeSystem="2.16.840.1.113883.6.1"/&gt;
+ &lt;statusCode code="completed"/&gt;
+ &lt;effectiveTime value="20261015"/&gt;
+ &lt;value xsi:type="CD" code="449868002"
+        codeSystem="2.16.840.1.113883.6.96"/&gt;
+&lt;/observation&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Observation", "status":"final",
+ "category":[{"coding":[{"system":
+  "http://terminology.hl7.org/CodeSystem/observation-category",
+  "code":"social-history"}]}],
+ "code":{"coding":[{"system":"http://loinc.org","code":"72166-2"}]},
+ "effectiveDateTime":"2026-10-15",
+ "subject":{"reference":"Patient/p100"},
+ "valueCodeableConcept":{"coding":[{
+  "system":"http://snomed.info/sct","code":"449868002"}]}}</code></pre><h3>Template-code mismatch</h3><p>In the R2.1 context, .4.78 uses 72166-2 and .4.85 uses 11367-0. If .4.85 contains 72166-2, flag source nonconformance; do not silently replace the code. Preserve the original code if the clinical context is unambiguous and target validation permits it; otherwise quarantine. Later C-CDA releases have different template rules.</p><h3>Survey vs. social history</h3><p>The published mapping for generic Social History Observation (.4.38) assigns social-history [1]. Formal screening scores may instead require survey. Multiple categories are possible when justified. Do not categorize solely by the section name or downstream preference.</p><h2 id="s11">11 / Assessments and lineage — Screening scores, provenance, and exclusions</h2><p class="code-caption">Source CCD — assessment observation excerpt</p><pre><code>&lt;observation classCode="OBS" moodCode="EVN"&gt;
+ &lt;code code="44261-6" codeSystem="2.16.840.1.113883.6.1"/&gt;
+ &lt;statusCode code="completed"/&gt;
+ &lt;effectiveTime value="20261015"/&gt;
+ &lt;value xsi:type="INT" value="12"/&gt;
+&lt;/observation&gt;</code></pre><p class="code-caption">Target FHIR</p><pre><code>{"resourceType":"Observation", "id":"phq9", "status":"final",
+ "category":[{"coding":[{"system":
+  "http://terminology.hl7.org/CodeSystem/observation-category",
+  "code":"survey"}]}],
+ "code":{"coding":[{"system":"http://loinc.org","code":"44261-6"}]},
+ "subject":{"reference":"Patient/p100"},
+ "effectiveDateTime":"2026-10-15", "valueInteger":12}</code></pre><p>PHQ-9 total score illustrates depression screening evidence. A score does not prove follow-up occurred. Use QuestionnaireResponse only when the questionnaire structure and answers are available; do not invent them from a total score. Check the target profile for permitted value datatype.</p><h3>Provenance and original document</h3><pre><code>{"resourceType":"Provenance",
+ "target":[{"reference":"Observation/phq9"}],
+ "recorded":"2026-10-16T12:00:00Z",
+ "agent":[{"who":{"reference":"Organization/converter"}}],
+ "entity":[{"role":"source",
+            "what":{"reference":"DocumentReference/ccd100"}}]}</code></pre><p>Retain the original CCD securely, document identifier, source organization, entry identifier/XPath, transformation version, and processing timestamp. Hospice, palliative care, exclusions, and contraindications may involve Condition, Procedure, Encounter, or other resources; never infer them from a vague narrative alone.</p>
+      <nav class="pager" aria-label="Page navigation"><a href="../part2/fieldguide-foundations.html"><span class="pager-dir">&larr; Previous</span>Field Guide: Foundations</a><a class="pager-next" href="../part2/fieldguide-implementation.html"><span class="pager-dir">Next &rarr;</span>Field Guide: Implementation & practice</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Practice and glossary — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Maya's full practice lab, answer key, and the handbook glossary.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html" aria-current="page">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Module 6 / Practice</span><h1>Maya's visit: the full practice lab</h1>
+      </header>
+      <p>Maya has type 2 diabetes, a completed visit on October 15, 2026, HbA1c 8.2%, BP 128/78 mmHg, a current smoking status, and an active medication with directions to take one tablet twice daily. A mammogram was ordered but not yet performed.</p><h3>Your tasks</h3><ol><li>A. Identify the likely FHIR resource for each fact.</li><li>B. List the fields you would compare for the HbA1c result.</li><li>C. The converter outputs a completed mammogram Procedure. Classify the issue.</li><li>D. The medication status code is absent but native status is active. Is this a defect?</li><li>E. The blood pressure panel combines readings from different dates. What is wrong?</li><li>F. Can you conclude Maya meets a HEDIS numerator from this CCD alone?</li></ol><p><strong>Deliverables:</strong> create a mapping worksheet with one row per fact, a test case for each transformation, and a defect ticket for the incorrect mammogram. Include a question for the measure owner about eligibility and evidence requirements.</p><h2>Answer key and analyst reasoning</h2><p><strong>A.</strong> Condition for diabetes; Encounter for visit; Observation for HbA1c, BP, and smoking; MedicationStatement or MedicationRequest depending on source intent; ServiceRequest for the mammogram order.</p><p><strong>B.</strong> Patient, LOINC system and code, result, unit, comparator, status, clinical time, source identifier, and target profile.</p><p><strong>C.</strong> Conversion accuracy defect: an order was changed into a completed event. Potentially creates false screening evidence.</p><p><strong>D.</strong> Not automatically. Verify that active is equivalent in context and that lineage and directions survive.</p><p><strong>E.</strong> The converter fabricated a measurement pair. Require shared measurement context or keep the observations separate.</p><p><strong>F.</strong> No. Enrollment, applicable value sets, exclusions, dates, eligible sources, and measure-year logic are required.</p><div class="callout"><span class="callout-label">Readiness check</span><p>You are ready for supervised analyst work when you can explain each answer, locate evidence in source and target, distinguish source from conversion defects, and write a reproducible ticket without exposing PHI.</p></div><h2>Glossary and further learning</h2><div class="table-scroll"><table><thead><tr><th>Abbreviation</th><th>Expansion</th></tr></thead><tbody><tr><td>BA / QA / SME</td><td>Business Analyst / Quality Analyst or Quality Assurance / Subject Matter Expert</td></tr><tr><td>CCD / CDA / C-CDA</td><td>Continuity of Care Document / Clinical Document Architecture / Consolidated CDA</td></tr><tr><td>FHIR / HL7 / IG</td><td>Fast Healthcare Interoperability Resources / Health Level Seven / Implementation Guide</td></tr><tr><td>HEDIS / NCQA / ECDS</td><td>Healthcare Effectiveness Data and Information Set / National Committee for Quality Assurance / Electronic Clinical Data Systems</td></tr><tr><td>EHR / PHI / HIPAA</td><td>Electronic Health Record / Protected Health Information / Health Insurance Portability and Accountability Act</td></tr><tr><td>OID / URI / XML / JSON</td><td>Object Identifier / Uniform Resource Identifier / Extensible Markup Language / JavaScript Object Notation</td></tr><tr><td>DQ / UAT / ETL</td><td>Data Quality / User Acceptance Testing / Extract, Transform, Load</td></tr><tr><td>HbA1c / BP / eGFR / uACR</td><td>Hemoglobin A1c / Blood Pressure / estimated Glomerular Filtration Rate / urine Albumin-Creatinine Ratio</td></tr></tbody></table></div><p>Continue with the official references in the Field Guide, NCQA HEDIS resources (<a href="https://ncqa.org/hedis">ncqa.org/hedis</a>), FHIR R4 (<a href="https://hl7.org/fhir/R4">hl7.org/fhir/R4</a>), US Core (<a href="https://hl7.org/fhir/us/core">hl7.org/fhir/us/core</a>), and the terminology browsers. Use the exact published releases agreed by your organization. When you're ready, continue to Part IV for Risk Adjustment.</p>
+      <nav class="pager" aria-label="Page navigation"><a href="../part3/module-6-operations.html"><span class="pager-dir">&larr; Previous</span>Module 6: Operations</a><a class="pager-next" href="../part4/module-7-concepts.html"><span class="pager-dir">Next &rarr;</span>Module 7: Concepts (7.1–7.7)</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

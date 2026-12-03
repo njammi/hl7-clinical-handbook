@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3a: Terminology, CCDs, and XML — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Clinical code systems, value sets, CCD anatomy, and reading XML.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html" aria-current="page">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Module 3 / Terminology</span><h1>Clinical codes: a shared vocabulary</h1>
+      </header>
+      <p>A code is a machine-readable identifier for a concept. The same number can mean different things in different code systems, so always compare both the code and its system. A display name is a readable label, not a reliable substitute for the identifier.</p><div class="table-scroll"><table><thead><tr><th>System</th><th>Typical use and example</th></tr></thead><tbody><tr><td>LOINC</td><td>Logical Observation Identifiers Names and Codes: identifies tests and observations, e.g. 4548-4 for HbA1c.</td></tr><tr><td>SNOMED CT</td><td>Systematized Nomenclature of Medicine Clinical Terms: clinical findings, disorders, and procedures, e.g. 44054006 for type 2 diabetes.</td></tr><tr><td>ICD-10-CM</td><td>International Classification of Diseases, 10th Revision, Clinical Modification: diagnoses, e.g. E11.9.</td></tr><tr><td>CPT / HCPCS</td><td>Current Procedural Terminology / Healthcare Common Procedure Coding System: services and procedures.</td></tr><tr><td>RxNorm / NDC</td><td>Normalized drug terminology / National Drug Code for drug products and packages.</td></tr><tr><td>CVX / UCUM</td><td>Vaccine administered codes / Unified Code for Units of Measure, e.g. mm[Hg].</td></tr></tbody></table></div><h3>Value sets</h3><p>A value set is a defined collection of codes used for a purpose, such as identifying qualifying diabetes diagnoses. A code can be clinically correct but not belong to a particular measure-year value set. Never infer membership from a display name.</p><h2>What is a CCD?</h2><p>Health Level Seven International (HL7) publishes interoperability standards. Clinical Document Architecture (CDA) defines an XML-based clinical document. Consolidated CDA (C-CDA) defines reusable templates that constrain CDA. A Continuity of Care Document (CCD) is one document type.</p><h3>Think of a CCD as a structured medical summary</h3><div class="table-scroll"><table><thead><tr><th>Part</th><th>What you find</th></tr></thead><tbody><tr><td>Header</td><td>Patient, document identifier, author, custodian, creation time, and other context.</td></tr><tr><td>Body</td><td>Sections such as problems, medications, results, vital signs, procedures, and immunizations.</td></tr><tr><td>Section narrative</td><td>Human-readable text, often a table, that clinicians can read.</td></tr><tr><td>Entry</td><td>Machine-readable clinical facts and their relationships.</td></tr><tr><td>Template identifier</td><td>A reference to the rules governing a document, section, or entry.</td></tr></tbody></table></div><p>A CCD is a snapshot, not necessarily a complete lifetime record. Multiple CCDs may repeat the same historical events. A section may be absent, empty, or explicitly indicate no known information. Those states are not equivalent.</p><h2>Learn to read XML without coding</h2><p>Extensible Markup Language (XML) stores information in nested tags. An opening tag and closing tag surround content. Attributes are name/value pairs inside the opening tag. Indentation helps you see parent and child relationships.</p><pre><code>&lt;observation classCode="OBS" moodCode="EVN"&gt;
+  &lt;code code="4548-4" codeSystem="2.16.840.1.113883.6.1"/&gt;
+  &lt;effectiveTime value="20261015"/&gt;
+  &lt;value xsi:type="PQ" value="8.2" unit="%"/&gt;
+&lt;/observation&gt;</code></pre><p>Read this as: an observation of HbA1c, dated October 15, 2026, with a physical quantity of 8.2 percent. OBS identifies the class; EVN indicates an event. The codeSystem is an object identifier (OID) identifying LOINC. PQ is a physical quantity datatype. The xsi prefix is declared elsewhere in a complete XML document.</p><h3>XPath: an address inside XML</h3><p>XPath identifies a location in a document. For example, <code>cda:observation/cda:value/@value</code> selects the value attribute of a child value element, assuming the <code>cda</code> prefix is bound to the CDA namespace. A QA analyst uses paths to identify exactly which occurrence was tested.</p><div class="callout"><span class="callout-label">Practice</span><p>Find the test code, date, result, and unit in the example above. Notice that the test code and the result value are different pieces of information.</p></div>
+      <nav class="pager" aria-label="Page navigation"><a href="../part1/module-2-quality.html"><span class="pager-dir">&larr; Previous</span>Module 2: What is HEDIS?</a><a class="pager-next" href="../part1/module-3b-identifiers.html"><span class="pager-dir">Next &rarr;</span>Module 3b: OIDs, templates & identifiers</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

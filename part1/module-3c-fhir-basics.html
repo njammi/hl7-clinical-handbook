@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3c: FHIR basics — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Resources, profiles, implementation guides, and validation in FHIR.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html" aria-current="page">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Module 3 / FHIR</span><h1>What is FHIR?</h1>
+      </header>
+      <p>Fast Healthcare Interoperability Resources (FHIR, pronounced “fire”) is an HL7 standard for exchanging healthcare information as modular resources. A resource is a structured representation of a clinical or administrative concept, such as a Patient, Observation, or MedicationRequest.</p><p>FHIR can be exchanged as JSON or XML, through files, bundles, or application programming interfaces (APIs). A CCD-to-FHIR conversion does not necessarily involve an API.</p><pre><code>{
+  "resourceType": "Observation",
+  "id": "a1c-1",
+  "status": "final",
+  "subject": {"reference": "Patient/p100"},
+  "valueQuantity": {"value": 8.2, "unit": "%"}
+}</code></pre><p>JavaScript Object Notation (JSON) uses braces for objects, brackets for arrays, and name/value pairs. Here <code>resourceType</code> identifies the resource, <code>id</code> is its logical identifier, <code>subject</code> links to a patient, and <code>valueQuantity</code> holds a numeric result. This excerpt omits required clinical coding.</p><h3>FHIR paths</h3><p><code>Observation.valueQuantity.value</code> points to 8.2. <code>Observation.subject.reference</code> points to <code>Patient/p100</code>. Arrays can contain multiple items: <code>Observation.code.coding</code> may contain multiple equivalent codings. Do not assume the first item is always the desired code system.</p><h2>Resources, profiles, and validation</h2><div class="table-scroll"><table><thead><tr><th>Concept</th><th>Explanation</th></tr></thead><tbody><tr><td>Resource</td><td>Base structure, such as Observation or Condition.</td></tr><tr><td>Profile</td><td>Additional constraints for a use case, e.g. US Core Blood Pressure.</td></tr><tr><td>Implementation guide (IG)</td><td>A collection of profiles, terminology, and implementation rules.</td></tr><tr><td>US Core</td><td>US-specific FHIR implementation guide; pin its version.</td></tr><tr><td>Cardinality</td><td>0..1 means optional single item; 1..1 means required single item; 0..* means optional repeating items.</td></tr><tr><td>Must Support</td><td>A profile-specific obligation; does not automatically mean every instance must populate the field.</td></tr><tr><td>Binding</td><td>A rule associating an element with a value set; strength controls allowed alternatives.</td></tr><tr><td>Bundle</td><td>A collection of resources with a defined purpose; a document Bundle has additional requirements.</td></tr></tbody></table></div><h3>Three different checks</h3><p>Syntax validation checks whether JSON or XML is readable. Profile validation checks whether the resource follows specified rules. Semantic validation checks whether it still means the same thing as the source. A resource can pass the first two and fail the third.</p>
+      <nav class="pager" aria-label="Page navigation"><a href="../part1/module-3b-identifiers.html"><span class="pager-dir">&larr; Previous</span>Module 3b: OIDs, templates & identifiers</a><a class="pager-next" href="../part1/module-4-clinical-literacy.html"><span class="pager-dir">Next &rarr;</span>Module 4: Clinical literacy</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

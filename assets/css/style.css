@@ -1,0 +1,583 @@
+/* HL7 Clinical Analyst Handbook — shared stylesheet */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f7f8;
+  --text: #22262a;
+  --text-muted: #555c61;
+  --border: #dde2e5;
+  --accent: #0b6e73;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e3f1f1;
+  --code-bg: #eef2f3;
+  --table-head-bg: #eef2f3;
+  --table-stripe: #f5f7f8;
+  --callout-bg: #f0f6f6;
+  --callout-border: #0b6e73;
+  --focus: #0b6e73;
+  --sidebar-bg: #f5f7f8;
+  --sidebar-active-bg: #e3f1f1;
+  --max-width: 760px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181a;
+    --bg-alt: #1b1f21;
+    --text: #e7eaec;
+    --text-muted: #a7aeb2;
+    --border: #2c3134;
+    --accent: #5fd0d6;
+    --accent-contrast: #0b2426;
+    --accent-soft: #1d3638;
+    --code-bg: #1d2224;
+    --table-head-bg: #1f2426;
+    --table-stripe: #191d1f;
+    --callout-bg: #182325;
+    --callout-border: #5fd0d6;
+    --focus: #5fd0d6;
+    --sidebar-bg: #1b1f21;
+    --sidebar-active-bg: #1d3638;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Layout shell ---------- */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1.25rem 3rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.sidebar-brand:hover {
+  text-decoration: underline;
+}
+
+.nav-group {
+  margin-bottom: 1.5rem;
+}
+
+.nav-group-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem 0.1rem;
+}
+
+.nav-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-group li {
+  margin: 0;
+}
+
+.nav-group a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  border-left: 3px solid transparent;
+}
+
+.nav-group a:hover {
+  background: var(--accent-soft);
+}
+
+.nav-group a[aria-current="page"] {
+  background: var(--sidebar-active-bg);
+  border-left-color: var(--accent);
+  font-weight: 700;
+}
+
+.nav-top-link a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 600;
+  border-left: 3px solid transparent;
+}
+
+.nav-top-link a:hover {
+  background: var(--accent-soft);
+}
+
+.nav-top-link a[aria-current="page"] {
+  background: var(--sidebar-active-bg);
+  border-left-color: var(--accent);
+}
+
+/* ---------- Mobile nav toggle ---------- */
+
+.nav-toggle {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-toggle button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+
+.nav-toggle span.brand {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+/* ---------- Main content ---------- */
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+.content > header.page-header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 0.4rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.4rem;
+}
+
+.content > header.page-header h2:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+h3 {
+  font-size: 1.12rem;
+  margin: 1.6rem 0 0.6rem;
+}
+
+p {
+  margin: 0 0 1.1rem;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+hr.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.2rem 0;
+}
+
+/* ---------- Tables ---------- */
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.6rem 0.9rem 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+th, td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  background: var(--table-head-bg);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Code blocks ---------- */
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  margin: 0 0 1.4rem;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+p code, li code, td code {
+  background: var(--code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+.code-caption {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.4rem;
+}
+
+/* ---------- Callout boxes ---------- */
+
+.callout {
+  border-left: 4px solid var(--callout-border);
+  background: var(--callout-bg);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.4rem;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.callout-boundary {
+  --callout-border: #b5533a;
+}
+.callout-boundary .callout-label {
+  color: #b5533a;
+}
+@media (prefers-color-scheme: dark) {
+  .callout-boundary {
+    --callout-border: #e38a6f;
+  }
+  .callout-boundary .callout-label {
+    color: #e38a6f;
+  }
+}
+
+.repeat-note {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ---------- Cards (index page) ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+@media (min-width: 620px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg-alt);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card h3 {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Mini TOC (field guide reference page) ---------- */
+
+.mini-toc {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 2rem;
+}
+
+.mini-toc p.mini-toc-label {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mini-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  columns: 1;
+}
+
+@media (min-width: 560px) {
+  .mini-toc ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+.mini-toc li {
+  margin-bottom: 0.3rem;
+  font-size: 0.93rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+footer.site-footer p {
+  margin: 0 0 0.4rem;
+}
+
+/* ---------- Prev/next pager ---------- */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pager a {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.pager a:hover {
+  border-color: var(--accent);
+}
+
+.pager .pager-dir {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.pager .pager-next {
+  text-align: right;
+}
+
+/* ---------- Responsive: collapse sidebar ---------- */
+
+@media (max-width: 880px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 57px;
+    left: 0;
+    bottom: 0;
+    width: 86%;
+    max-width: 320px;
+    height: auto;
+    transform: translateX(-100%);
+    transition: transform 0.18s ease;
+    z-index: 30;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-scrim {
+    display: none;
+    position: fixed;
+    inset: 57px 0 0 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 25;
+  }
+
+  .sidebar-scrim.is-open {
+    display: block;
+  }
+
+  main {
+    padding: 1.75rem 1.1rem 3rem;
+  }
+
+  .pager {
+    flex-direction: column;
+  }
+}

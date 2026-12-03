@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Case studies — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Smoking status mismatch, survey vs. social history, and disappearing medication codes.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html" aria-current="page">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Module 6 / Case Studies</span><h1>Three defect investigations</h1>
+      </header>
+      <h2>Smoking status: template-code mismatch</h2><p class="repeat-note">This is the same underlying scenario you first saw in Module 3b (section 10) and again in the Field Guide (section 10) — now from the defect-ticket angle. Seeing it a third time, in a different frame, is intentional.</p><p>A vendor sends Tobacco Use template .4.85 with LOINC 72166-2. Under the R2.1 template rules, .4.85 expects 11367-0; Smoking Status .4.78 expects 72166-2. The source is inconsistent. Later releases have different rules.</p><h3>Investigation</h3><p>Check the exact template revision, observation code system, answer code, effective time, and narrative. Determine whether the clinical fact is unambiguously smoking status or tobacco use history. Inspect the converter mapping and target profile.</p><h3>Expected disposition</h3><p>Do not automatically replace 72166-2 with 11367-0. Preserve the source code when clinical meaning is clear and the target profile permits it; log source nonconformance. If meaning is ambiguous, quarantine the observation and ask the source vendor for clarification. This is a proposed governance policy, not a mandated HL7 exception workflow.</p><div class="callout"><span class="callout-label">Sample defect wording</span><p>Source CCD declares Tobacco Use template but contains smoking status code 72166-2. Converted Observation changes the code to 11367-0 without a documented clinical mapping. Please provide the rule, source context, and approval supporting the change. Expected: preserve meaning and report source conformance exception.</p></div><h2>Survey versus Social History</h2><p>A client finds that observations in the CCD Social History section appear as <code>survey</code> in FHIR. The section name alone is insufficient to determine the correct category.</p><div class="table-scroll"><table><thead><tr><th>Scenario</th><th>Analyst decision</th></tr></thead><tbody><tr><td>Generic Social History Observation (.4.38)</td><td>Expect social-history under the published mapping, unless a justified profile-specific rule applies.</td></tr><tr><td>Formal PHQ-9 assessment</td><td>Survey can be appropriate; verify profile and score representation.</td></tr><tr><td>Both categories</td><td>May be valid if both meanings apply and target profile allows them.</td></tr><tr><td>Category missing from downstream query</td><td>Determine whether conversion or downstream filtering is responsible.</td></tr></tbody></table></div><p><strong>Evidence request:</strong> ask the vendor for source template root and extension, observation code and value, target category array, target profile, and mapping rule. Compare the clinical concept to the actual assessment context. Record whether the category discrepancy causes evidence to be missed by downstream processing.</p><h2>Medication codes that disappear</h2><p>A source CCD includes 33999-4, 55561003, 311401005, and 76662-6, but the FHIR output does not contain these literal codes. First verify their code systems and parent XML context. A missing code is not automatically missing clinical information.</p><div class="table-scroll"><table><thead><tr><th>Source concept</th><th>What to verify in FHIR</th></tr></thead><tbody><tr><td>33999-4 + 55561003</td><td>Legacy status observation and Active value may be represented as native medication status. Verify parent status and intent.</td></tr><tr><td>311401005</td><td>Patient education or instruction: verify text and any distinct education activity or intent.</td></tr><tr><td>76662-6</td><td>Medication narrative directions: resolve source text reference and compare dosage text.</td></tr></tbody></table></div><p><strong>Example:</strong> if the source says take one tablet twice daily and the target <code>dosage.text</code> contains the same instruction, absence of the structural LOINC code may be acceptable. If the dosage text is absent or says once daily, clinical meaning was lost or altered. Ask for the source-to-target mapping and document the disposition.</p>
+      <nav class="pager" aria-label="Page navigation"><a href="../part3/module-6-requirements-testing.html"><span class="pager-dir">&larr; Previous</span>Module 6: Requirements & testing</a><a class="pager-next" href="../part3/module-6-operations.html"><span class="pager-dir">Next &rarr;</span>Module 6: Operations</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

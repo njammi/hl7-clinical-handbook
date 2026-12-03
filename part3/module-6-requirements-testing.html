@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Requirements and testing — HL7 Clinical Analyst Handbook</title>
+<meta name="description" content="Business analysis requirements, test case design, and reconciliation.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="nav-toggle">
+  <button type="button" aria-expanded="false" aria-controls="sidebar">&#9776; Menu</button>
+  <span class="brand">HL7 Clinical Analyst Handbook</span>
+</div>
+<div class="sidebar-scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbook navigation">
+    <a class="sidebar-brand" href="../index.html">HL7 Clinical Analyst Handbook</a>
+    <div class="nav-top-link"><a href="../index.html">Home</a></div>
+<div class="nav-group"><span class="nav-group-label">Part I — Foundations</span><ul><li><a href="../part1/module-1-healthcare.html">Module 1: Who does what in healthcare</a></li><li><a href="../part1/module-2-quality.html">Module 2: What is HEDIS?</a></li><li><a href="../part1/module-3a-terminology-ccd-xml.html">Module 3a: Terminology, CCDs & XML</a></li><li><a href="../part1/module-3b-identifiers.html">Module 3b: OIDs, templates & identifiers</a></li><li><a href="../part1/module-3c-fhir-basics.html">Module 3c: FHIR basics</a></li><li><a href="../part1/module-4-clinical-literacy.html">Module 4: Clinical literacy</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part II — Field Guide</span><ul><li><a href="../part2/fieldguide-foundations.html">Field Guide: Foundations</a></li><li><a href="../part2/fieldguide-clinical-evidence.html">Field Guide: Clinical evidence</a></li><li><a href="../part2/fieldguide-implementation.html">Field Guide: Implementation & practice</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part III — Analyst Practice</span><ul><li><a href="../part3/module-6-requirements-testing.html" aria-current="page">Module 6: Requirements & testing</a></li><li><a href="../part3/module-6-case-studies.html">Module 6: Case studies</a></li><li><a href="../part3/module-6-operations.html">Module 6: Operations</a></li><li><a href="../part3/module-6-practice-glossary.html">Module 6: Practice & glossary</a></li></ul></div>
+<div class="nav-group"><span class="nav-group-label">Part IV — Risk Adjustment</span><ul><li><a href="../part4/module-7-concepts.html">Module 7: Concepts (7.1–7.7)</a></li><li><a href="../part4/module-7-applied.html">Module 7: Applied (7.8–7.14)</a></li></ul></div>
+<div class="nav-top-link"><a href="../about.html">About this site</a></div>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="page-header">
+        <span class="eyebrow">Module 6 / Business Analysis</span><h1>Define requirements before testing</h1>
+      </header>
+      <p>A BA translates clinical and reporting needs into testable conversion requirements. Begin with the contracted source C-CDA release, supported templates, target FHIR version and profiles, clinical domains, measure-year scope, and handling of unsupported data.</p><h3>Example requirement: HbA1c conversion</h3><p>Given a supported Result Observation with LOINC 4548-4, a known patient, a final result, and a valid percentage quantity, the converter shall create an Observation preserving code system, code, value, unit, comparator, clinical time, status, and source lineage. If the value is ambiguous, the converter shall report an exception rather than fabricate a result.</p><div class="table-scroll"><table><thead><tr><th>Mapping field</th><th>Example</th></tr></thead><tbody><tr><td>Source path</td><td>cda:observation/cda:value/@value</td></tr><tr><td>Target path</td><td>Observation.valueQuantity.value</td></tr><tr><td>Transformation</td><td>Parse numeric value without changing precision or comparator.</td></tr><tr><td>Exception</td><td>Invalid or ambiguous numeric representation: flag or quarantine.</td></tr><tr><td>Acceptance evidence</td><td>Source entry, output resource, validator result, and field-level comparison.</td></tr></tbody></table></div><p>Obtain sign-off from the clinical SME, measure owner, and technical owner for semantic transformations and exceptions.</p><h2>Build a test case and execute it</h2><div class="table-scroll"><table><thead><tr><th>Test field</th><th>Example</th></tr></thead><tbody><tr><td>Test ID / objective</td><td>LAB-001: preserve HbA1c quantity.</td></tr><tr><td>Preconditions</td><td>Synthetic CCD; supported template; known patient; agreed target profile.</td></tr><tr><td>Input</td><td>4548-4, 8.2%, 2026-10-15, completed result.</td></tr><tr><td>Steps</td><td>Ingest CCD; locate matching Observation; compare code, value, unit, time, status, and subject; validate profile.</td></tr><tr><td>Expected</td><td>8.2%, correct date and patient; no unexplained loss.</td></tr><tr><td>Actual</td><td>8.2 with unit mg/dL.</td></tr><tr><td>Outcome</td><td>Fail: semantic mismatch; investigate conversion rule.</td></tr><tr><td>Evidence</td><td>Redacted source XPath, target JSON path, mapping version, and validation output.</td></tr></tbody></table></div><h3>Positive, negative, and regression testing</h3><p>Positive tests use supported valid data. Negative tests exercise invalid or ambiguous data and expected error handling. Regression tests rerun prior scenarios after a mapping change. Boundary tests cover missing dates, comparators, repeated values, and reporting-period edges.</p><h2>Reconcile clinical facts, not just counts</h2><p>One source entry may become several FHIR resources, and several source entries may become one resource. For example, two related blood pressure observations can become one panel with two components. Counting XML entries versus JSON resources alone can produce false failures.</p><div class="table-scroll"><table><thead><tr><th>Disposition</th><th>What it means</th></tr></thead><tbody><tr><td>Direct</td><td>Source code or value copied into equivalent target field.</td></tr><tr><td>Translated</td><td>Equivalent concept mapped into another terminology.</td></tr><tr><td>Structural</td><td>Source code becomes a native target attribute, e.g. status.</td></tr><tr><td>Narrative</td><td>Meaning preserved in a text field, with limitations documented.</td></tr><tr><td>Unsupported</td><td>No approved mapping; report explicitly.</td></tr><tr><td>Quarantined</td><td>Ambiguous or invalid fact held for review.</td></tr><tr><td>Duplicate</td><td>Repeated evidence linked to existing fact without losing lineage.</td></tr></tbody></table></div><div class="callout"><span class="callout-label">Illustrative reconciliation</span><p>100 in-scope source facts: 90 directly mapped, 5 structurally transformed, 3 quarantined, 2 unsupported. All 100 have a disposition. Only 95 were successfully converted; 100% disposition coverage is not 100% conversion success. Track both measures separately.</p></div>
+      <nav class="pager" aria-label="Page navigation"><a href="../part2/fieldguide-implementation.html"><span class="pager-dir">&larr; Previous</span>Field Guide: Implementation & practice</a><a class="pager-next" href="../part3/module-6-case-studies.html"><span class="pager-dir">Next &rarr;</span>Module 6: Case studies</a></nav>
+      <footer class="site-footer">
+        <p>Educational material with synthetic examples only. Not a substitute for licensed NCQA HEDIS specifications, published CMS risk-adjustment technical guidance, or your organization's own compliance review.</p>
+        <p><a href="../about.html">About this handbook &amp; corrections log</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>
